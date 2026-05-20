@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25 Scripts for Toxic Workplaces | Fearless Workplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #2F6E83;
+    --navy: #002147;
+    --copper: #C76A2E;
+    --burgundy: #8B2635;
+    --slate: #5E6670;
+    --mist: #F5F7FB;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--mist);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--teal);
+    padding: 48px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 500px;
+    background: radial-gradient(circle, rgba(47,110,131,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .logo-wrap {
+    margin-bottom: 28px;
+  }
+
+  .logo-wrap img {
+    height: 52px;
+    width: auto;
+  }
+
+  .logo-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 8vw, 68px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span { color: #578ea0; }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    max-width: 500px;
+    margin: 16px auto 0;
+    line-height: 1.65;
+  }
+
+  .hero-rule {
+    width: 48px;
+    height: 3px;
+    background: var(--copper);
+    margin: 28px auto;
+  }
+
+  .hero-callout {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+  }
+
+  /* FILTER BAR */
+  .filter-section {
+    background: var(--white);
+    border-bottom: 2px solid var(--mist);
+    padding: 16px 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0,33,71,0.06);
+  }
+
+  .filter-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 7px 16px;
+    border-radius: 100px;
+    border: 1.5px solid #dde2e8;
+    background: transparent;
+    color: var(--slate);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .filter-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+  }
+
+  /* GRID */
+  .grid-section {
+    padding: 36px 20px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .results-count {
+    text-align: center;
+    font-size: 12px;
+    color: var(--slate);
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--white);
+    border: 1.5px solid #dde2e8;
+    border-radius: 12px;
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--teal);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+
+  .card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 4px 20px rgba(47,110,131,0.12);
+    transform: translateY(-2px);
+  }
+
+  .card:hover::before { opacity: 1; }
+  .card.open { border-color: var(--teal); box-shadow: 0 4px 20px rgba(47,110,131,0.14); }
+  .card.open::before { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card-meta { flex: 1; }
+
+  .card-bucket {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 5px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+    text-transform: capitalize;
+  }
+
+  .card-toggle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid #dde2e8;
+    background: transparent;
+    color: var(--slate);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    line-height: 1;
+  }
+
+  .card.open .card-toggle {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+    transform: rotate(45deg);
+  }
+
+  /* CARD BODY */
+  .card-body {
+    display: none;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1.5px solid var(--mist);
+  }
+
+  .card.open .card-body { display: block; }
+
+  .card-situation {
+    font-size: 13px;
+    color: var(--slate);
+    margin-bottom: 16px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .script-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 10px;
+  }
+
+  .script-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.65;
+    background: #fdf6f1;
+    border-left: 4px solid var(--copper);
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 16px;
+  }
+
+  .why-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .why-text {
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--navy);
+    padding: 56px 24px;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .cta-section p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.65;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 16px 40px;
+    background: var(--teal);
+    color: var(--white);
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .cta-btn:hover {
+    background: var(--copper);
+    transform: translateY(-2px);
+  }
+
+  .footer {
+    background: #00172f;
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 40px 20px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo-wrap">
+    <img src="data:image/png;base64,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" alt="Fearless Workplace" style="height:80px;width:auto;">
+  </div>
+  <h1>25 Scripts for<br><span>Toxic Workplaces</span></h1>
+  <div class="hero-rule"></div>
+  <p class="hero-sub">Exactly what to say when someone is using power against you. Each script is drawn from the Fearless Workplace Defense Matrix.</p>
+  <br>
+  <p class="hero-callout">Tap any situation to get your script</p>
+</div>
+
+<div class="filter-section" id="filters">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="Control and Overreach">Control</button>
+  <button class="filter-btn" data-filter="Narrative manipulation">Narrative</button>
+  <button class="filter-btn" data-filter="Interpersonal and Emotional Manipulation">Emotional</button>
+  <button class="filter-btn" data-filter="Exclusion and clique control">Exclusion</button>
+  <button class="filter-btn" data-filter="Retaliation and punishment">Retaliation</button>
+  <button class="filter-btn" data-filter="Exploitation and boundary pushing">Exploitation</button>
+  <button class="filter-btn" data-filter="Risk offloading and ethics pressure">Risk</button>
+  <button class="filter-btn" data-filter="Indirect hostility">Indirect</button>
+  <button class="filter-btn" data-filter="Commitment avoidance">Commitment</button>
+</div>
+
+<div class="grid-section">
+  <div class="results-count" id="count">Showing 25 situations</div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="cta-section">
+  <h2>There's more where this came from.</h2>
+  <p>Visit Fearless Workplace for more tools, resources, and strategies for navigating toxic workplace dynamics.</p>
+  <a href="https://fearlessworkplace.com" class="cta-btn">Explore More Resources</a>
+</div>
+
+<div class="footer">
+  &copy; 2026 Fearless Workplace &mdash; a Vertical Edge Group brand. All rights reserved.
+</div>
+
+<script>
+const scripts = [
+  {
+    keyword: "micromanaging",
+    bucket: "Control and Overreach",
+    situation: "Your boss wants to approve every small decision and questions how you do your work.",
+    script: "I want to keep you fully informed. I'll send checkpoints at the 20% and 60% mark, then execute to the agreed standard. Does that work for you?",
+    why: "You offer structure before they demand it. That takes the need for control off the table without surrendering your autonomy."
+  },
+  {
+    keyword: "everything is urgent",
+    bucket: "Control and Overreach",
+    situation: "Every request comes in as a five-alarm emergency, regardless of actual priority.",
+    script: "I can complete A and B today. If C is now the priority, which one should drop so I can maintain quality?",
+    why: "You force a real decision. When everything is urgent, nothing is. This script puts that reality back on them."
+  },
+  {
+    keyword: "scope creep",
+    bucket: "Control and Overreach",
+    situation: "Work keeps getting added to your plate with no adjustment to timeline or resources.",
+    script: "This scope includes X and Y. If we add Z, that changes the timeline and effort. Which would you like me to adjust?",
+    why: "You document the expansion before you absorb it. That's protection, not pushback."
+  },
+  {
+    keyword: "rewriting your work",
+    bucket: "Control and Overreach",
+    situation: "Your work gets redone or heavily changed without explanation, and the goalposts keep moving.",
+    script: "Before I finalize this, what are the three criteria you'll use to approve it?",
+    why: "You surface the real standard before you spend effort on the wrong one."
+  },
+  {
+    keyword: "rewrites history",
+    bucket: "Narrative manipulation",
+    situation: "What was agreed in the meeting is suddenly different from what they remember.",
+    script: "Sharing notes for alignment: the decision was X and the owner is Y. Please let me know if I've captured this incorrectly.",
+    why: "You create a paper trail without accusation. The record does the work."
+  },
+  {
+    keyword: "blame shifting",
+    bucket: "Narrative manipulation",
+    situation: "When something goes wrong, the fault lands on you regardless of who made the call.",
+    script: "Recap: the direction changed on this date. The impact is rework. My proposal is to lock criteria before delivery going forward.",
+    why: "You attach the consequence to the decision, and you attach the decision to the person who made it."
+  },
+  {
+    keyword: "credit stealing",
+    bucket: "Narrative manipulation",
+    situation: "Your ideas and work show up in someone else's presentation or are attributed elsewhere.",
+    script: "For clarity, my draft included X and Y. The remaining open item is Z. Happy to walk anyone through the work.",
+    why: "You put your name on the work in writing, in real time, without making it a confrontation."
+  },
+  {
+    keyword: "preemptive reputation poisoning",
+    bucket: "Narrative manipulation",
+    situation: "Someone is telling a story about you before others have a chance to form their own opinion.",
+    script: "I'd like to get to know how you work and let you get to know how I work. I think direct connection is the best foundation.",
+    why: "Your presence is the counter-narrative. You let people form their own experience rather than fighting someone else's story."
+  },
+  {
+    keyword: "gaslighting",
+    bucket: "Interpersonal and Emotional Manipulation",
+    situation: "You're told what happened didn't happen, or that your memory or perception is wrong.",
+    script: "I have my notes from that conversation and my understanding was X. Can you help me understand where that changed?",
+    why: "You anchor to your own record instead of accepting their version of events. The question is neutral. The documentation is the point."
+  },
+  {
+    keyword: "guilt tripping",
+    bucket: "Interpersonal and Emotional Manipulation",
+    situation: "Emotional pressure is used to make you feel responsible for their reaction or wellbeing.",
+    script: "I hear that this is important to you. The decision I need to make is about X, and I want to make sure I'm making it clearly.",
+    why: "You separate the emotion from the ask. You can acknowledge the feeling without absorbing the obligation."
+  },
+  {
+    keyword: "hostile aggression",
+    bucket: "Interpersonal and Emotional Manipulation",
+    situation: "Someone comes at you with anger, aggression, or intimidation in a professional setting.",
+    script: "I want to continue this conversation and I'm happy to do that when we can discuss it calmly.",
+    why: "You refuse to match the energy or defend yourself in the moment. The calm redirect is the power move."
+  },
+  {
+    keyword: "induced self-doubt",
+    bucket: "Interpersonal and Emotional Manipulation",
+    situation: "Constant second-guessing, unsolicited criticism, or implied incompetence chips away at your confidence.",
+    script: "I'm going to set that aside. Here is what I know to be true about this situation.",
+    why: "You stop participating in the narrative. Their characterization of you is information about them, not about you."
+  },
+  {
+    keyword: "public condemnation",
+    bucket: "Interpersonal and Emotional Manipulation",
+    situation: "You're criticized or called out in front of others in a way designed to diminish you.",
+    script: "I hear the concern. I'd like to continue this conversation privately so we can address it properly.",
+    why: "You stay composed in the room and redirect without capitulating. You address it on your terms, not theirs."
+  },
+  {
+    keyword: "excluded from meetings",
+    bucket: "Exclusion and clique control",
+    situation: "Decisions that affect your work happen in rooms you weren't invited into.",
+    script: "Since this impacts my deliverable, please include me so I can execute correctly.",
+    why: "You frame inclusion as a delivery requirement, not a personal ask. That's harder to deny."
+  },
+  {
+    keyword: "backchannel decisions",
+    bucket: "Exclusion and clique control",
+    situation: "Key decisions get made in side conversations and you find out after the fact.",
+    script: "I'll document decisions and owners in a shared note so delivery isn't impacted by any gaps.",
+    why: "You build your own visibility without requiring an invitation."
+  },
+  {
+    keyword: "triangulation",
+    bucket: "Exclusion and clique control",
+    situation: "Messages about you or your work are being routed through a third party instead of coming to you directly.",
+    script: "To avoid confusion, can we address this directly and confirm the next step in writing?",
+    why: "You collapse the triangle. Direct address removes the intermediary's power in the exchange."
+  },
+  {
+    keyword: "treating someone as invisible",
+    bucket: "Exclusion and clique control",
+    situation: "Your contributions are talked over, ignored, or consistently overlooked in group settings.",
+    script: "I want to make sure my point landed. To restate it: [repeat your point clearly and calmly].",
+    why: "You self-advocate without escalating. The restatement forces acknowledgment without confrontation."
+  },
+  {
+    keyword: "silent treatment",
+    bucket: "Retaliation and punishment",
+    situation: "After a conflict or boundary, communication suddenly goes cold as a form of punishment.",
+    script: "After our discussion, communication stopped on this date. The impact is delayed delivery on X. I want to make sure we're aligned on next steps.",
+    why: "You document the pattern clinically and attach a business consequence. That shifts the dynamic."
+  },
+  {
+    keyword: "sudden nitpicking",
+    bucket: "Retaliation and punishment",
+    situation: "Work that was previously acceptable is now being picked apart after you raised a concern or said no.",
+    script: "I'm tracking incidents and the standards applied so we can align on what consistent looks like.",
+    why: "You name the pattern without accusing. The documentation is both protection and signal."
+  },
+  {
+    keyword: "withholding recognition",
+    bucket: "Retaliation and punishment",
+    situation: "Contributions go unacknowledged, especially after a perceived slight or boundary.",
+    script: "I wanted to make sure this was on your radar — this deliverable is complete and here's what it includes.",
+    why: "You create your own visibility rather than waiting for acknowledgment that may never come."
+  },
+  {
+    keyword: "role creep",
+    bucket: "Exploitation and boundary pushing",
+    situation: "Responsibilities outside your role or pay grade keep being added without formal adjustment.",
+    script: "I can own this if we move X off my plate, or if we formally adjust the scope and timeline.",
+    why: "You make the trade explicit. Invisible expansion only works if you absorb it silently."
+  },
+  {
+    keyword: "unpaid extra work expectation",
+    bucket: "Exploitation and boundary pushing",
+    situation: "Work outside your hours is expected as standard, with no acknowledgment or compensation.",
+    script: "I can continue this tomorrow during working hours. If it must be done tonight, what process do we follow for that?",
+    why: "You make the expectation visible without refusing outright. The question surfaces the policy, or the lack of one."
+  },
+  {
+    keyword: "pressure to bend rules",
+    bucket: "Risk offloading and ethics pressure",
+    situation: "You're being asked to cut corners, skip steps, or do something that doesn't sit right.",
+    script: "I can do option one, which complies and takes two days, or option two, which is faster but carries this specific risk. Which do you want me to proceed with?",
+    why: "You present the choice with the risk attached. You are not refusing — you are making sure they own the decision they're asking you to make."
+  },
+  {
+    keyword: "sarcasm and digs",
+    bucket: "Indirect hostility",
+    situation: "Comments that sound like jokes land as criticism, and when you react you're told you're too sensitive.",
+    script: "I want to make sure I'm understanding you correctly. Can you say what you meant directly so we can address it?",
+    why: "You surface the attack without matching the energy. The direct question removes the plausible deniability."
+  },
+  {
+    keyword: "conflicting instructions",
+    bucket: "Commitment avoidance",
+    situation: "You receive direction from multiple sources that contradicts itself, and you'll be blamed either way.",
+    script: "I heard two paths. To avoid rework, can you confirm which is correct — A or B?",
+    why: "You force clarity before you invest effort. The question is simple. The protection is significant."
+  }
+];
+
+const grid = document.getElementById('grid');
+const countEl = document.getElementById('count');
+
+function bucketKey(bucket) {
+  const b = bucket.toLowerCase();
+  if (b.includes('control') && b.includes('overreach')) return 'Control and Overreach';
+  if (b.includes('narrative')) return 'Narrative manipulation';
+  if (b.includes('interpersonal') || b.includes('emotional manipulation')) return 'Interpersonal and Emotional Manipulation';
+  if (b.includes('exclusion')) return 'Exclusion and clique control';
+  if (b.includes('retaliation')) return 'Retaliation and punishment';
+  if (b.includes('exploitation') || b.includes('boundary pushing')) return 'Exploitation and boundary pushing';
+  if (b.includes('risk') || b.includes('ethics')) return 'Risk offloading and ethics pressure';
+  if (b.includes('indirect')) return 'Indirect hostility';
+  if (b.includes('commitment')) return 'Commitment avoidance';
+  return bucket;
+}
+
+function bucketLabel(bucket) {
+  const b = bucket.toLowerCase();
+  if (b.includes('control')) return 'Control & Overreach';
+  if (b.includes('narrative')) return 'Narrative Manipulation';
+  if (b.includes('interpersonal') || b.includes('emotional')) return 'Emotional Manipulation';
+  if (b.includes('exclusion')) return 'Exclusion';
+  if (b.includes('retaliation')) return 'Retaliation';
+  if (b.includes('exploitation') || b.includes('boundary')) return 'Exploitation';
+  if (b.includes('risk') || b.includes('ethics')) return 'Risk Offloading';
+  if (b.includes('indirect')) return 'Indirect Hostility';
+  if (b.includes('commitment')) return 'Commitment Avoidance';
+  return bucket;
+}
+
+function renderCards(filter) {
+  grid.innerHTML = '';
+  const filtered = filter === 'all' ? scripts : scripts.filter(s => bucketKey(s.bucket) === filter);
+  countEl.textContent = `Showing ${filtered.length} situation${filtered.length !== 1 ? 's' : ''}`;
+
+  filtered.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-bucket">${bucketLabel(s.bucket)}</div>
+          <div class="card-title">${s.keyword}</div>
+        </div>
+        <button class="card-toggle" aria-label="expand">+</button>
+      </div>
+      <div class="card-body">
+        <div class="card-situation">${s.situation}</div>
+        <div class="script-label">Say This</div>
+        <div class="script-text">"${s.script}"</div>
+        <div class="why-label">Why It Works</div>
+        <div class="why-text">${s.why}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      const isOpen = card.classList.contains('open');
+      document.querySelectorAll('.card.open').forEach(c => c.classList.remove('open'));
+      if (!isOpen) card.classList.add('open');
+    });
+    grid.appendChild(card);
+  });
+}
+
+renderCards('all');
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(btn.dataset.filter);
+  });
+});
+</script>
+</body>
+</html>
